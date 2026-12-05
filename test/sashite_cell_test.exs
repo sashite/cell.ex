@@ -1,6 +1,8 @@
 defmodule SashiteCellTest do
   use ExUnit.Case, async: true
 
+  doctest Sashite.Cell
+
   # ===========================================================================
   # Constants
   # ===========================================================================

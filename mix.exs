@@ -1,18 +1,19 @@
 defmodule Sashite.Cell.MixProject do
   use Mix.Project
 
-  @version "3.0.0"
+  @version "3.1.0"
   @source_url "https://github.com/sashite/cell.ex"
 
   def project do
     [
       app: :sashite_cell,
       version: @version,
-      elixir: "~> 1.14",
+      elixir: "~> 1.16",
       start_permanent: Mix.env() == :prod,
       description: description(),
       package: package(),
       deps: deps(),
+      dialyzer: [plt_local_path: "priv/plts"],
 
       # Documentation
       name: "Sashite.Cell",
@@ -20,15 +21,14 @@ defmodule Sashite.Cell.MixProject do
       homepage_url: "https://sashite.dev/specs/cell/",
       docs: [
         main: "readme",
-        extras: ["README.md", "LICENSE"]
+        source_ref: "v#{@version}",
+        extras: ["README.md", "CHANGELOG.md", "LICENSE"]
       ]
     ]
   end
 
   def application do
-    [
-      extra_applications: [:logger]
-    ]
+    []
   end
 
   defp deps do
@@ -50,7 +50,7 @@ defmodule Sashite.Cell.MixProject do
   defp package do
     [
       name: "sashite_cell",
-      files: ~w(lib .formatter.exs mix.exs README.md LICENSE),
+      files: ~w(lib .formatter.exs mix.exs README.md CHANGELOG.md LICENSE),
       licenses: ["Apache-2.0"],
       links: %{
         "GitHub" => @source_url,

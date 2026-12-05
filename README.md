@@ -37,7 +37,7 @@ These constraints enable bounded memory usage and safe parsing of untrusted inpu
 # In your mix.exs
 def deps do
   [
-    {:sashite_cell, "~> 3.0"}
+    {:sashite_cell, "~> 3.1"}
   ]
 end
 ```
